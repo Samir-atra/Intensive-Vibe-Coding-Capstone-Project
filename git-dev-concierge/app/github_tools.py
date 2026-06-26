@@ -36,6 +36,9 @@ def run_git_command(command: str) -> str:
         # Whitelist allowed commands
         allowed_commands = ["status", "diff", "log", "add", "commit", "push", "pull"]
         cmd_parts = command.split()
+        
+        # The command string passed to the agent is likely just "add <file>"
+        # or "status", so cmd_parts[0] should be "add" or "status".
         if cmd_parts[0] not in allowed_commands:
             return f"Command '{cmd_parts[0]}' is not allowed."
             
@@ -43,8 +46,17 @@ def run_git_command(command: str) -> str:
         my_env = os.environ.copy()
         my_env["GIT_TERMINAL_PROMPT"] = "0"
         
+        # Determine the repository root (assuming it's the project root)
+        repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+        
         # Execute
-        result = subprocess.check_output(["git"] + cmd_parts, text=True, env=my_env, stderr=subprocess.STDOUT)
+        result = subprocess.check_output(
+            ["git"] + cmd_parts, 
+            text=True, 
+            env=my_env, 
+            stderr=subprocess.STDOUT,
+            cwd=repo_root
+        )
         return f"Git output:\n{result}"
     except subprocess.CalledProcessError as e:
         return f"Git command failed: {e.output}"

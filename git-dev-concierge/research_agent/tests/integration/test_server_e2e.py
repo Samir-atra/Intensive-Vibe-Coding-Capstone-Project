@@ -30,7 +30,7 @@ from requests.exceptions import RequestException
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-BASE_URL = "http://127.0.0.1:8000"
+BASE_URL = "http://127.0.0.1:8080"
 STREAM_URL = BASE_URL + "/run_sse"
 FEEDBACK_URL = BASE_URL + "/feedback"
 
@@ -51,9 +51,9 @@ def start_server() -> subprocess.Popen[str]:
         "uvicorn",
         "app.fast_api_app:app",
         "--host",
-        "0.0.0.0",
+        "127.0.0.1",
         "--port",
-        "8000",
+        "8080",
     ]
     env = os.environ.copy()
     env["INTEGRATION_TEST"] = "TRUE"
@@ -82,8 +82,11 @@ def wait_for_server(timeout: int = 90, interval: int = 1) -> bool:
     start_time = time.time()
     while time.time() - start_time < timeout:
         try:
-            response = requests.get("http://127.0.0.1:8000/docs", timeout=10)
-            if response.status_code == 200:
+            # We don't have a /docs endpoint, let's try /feedback
+            response = requests.get("http://127.0.0.1:8080/feedback", timeout=10)
+            # /feedback is POST only, so it might return 405, 
+            # but that means the server is responding.
+            if response.status_code != 404:
                 logger.info("Server is ready")
                 return True
         except RequestException:
@@ -91,6 +94,7 @@ def wait_for_server(timeout: int = 90, interval: int = 1) -> bool:
         time.sleep(interval)
     logger.error(f"Server did not become ready within {timeout} seconds")
     return False
+
 
 
 @pytest.fixture(scope="session")

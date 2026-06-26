@@ -1,4 +1,10 @@
 import asyncio
+import sys
+import os
+
+# Add the code_broker directory to sys.path to ensure its modules can be imported
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
+
 from code_broker.main import assess_code as run_code_assessment
 
 async def assess_code(target_path: str) -> str:
