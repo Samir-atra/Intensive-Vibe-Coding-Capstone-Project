@@ -31,6 +31,7 @@ from app.github_tools import list_files, read_file_content, write_file_content, 
 from app.gitlab_tools import list_gitlab_projects, read_gitlab_file
 from app.fs_mcp_tool import list_directory, read_file, search_files
 from app.code_broker import assess_code
+from app.research_generator_tool import generate_research_paper_tool
 
 os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "False"
 
@@ -108,7 +109,8 @@ root_agent = Agent(
         assess_code,
         list_directory,
         read_file,
-        search_files
+        search_files,
+        generate_research_paper_tool
     ],
 )
 

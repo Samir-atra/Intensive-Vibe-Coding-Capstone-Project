@@ -19,7 +19,7 @@ common_tools = [
 
 # AGENT 1: Correctness Assessor
 correctness_assessor = LlmAgent(
-    model=Gemini(model="gemini-2.5-flash-lite", retry_options=retry_config),
+    model=Gemini(model="gemma-4-26b-a4b-it", retry_options=retry_config),
     name="correctness_assessor",
     description="Evaluates code functionality, security, and efficiency",
     instruction="""
@@ -37,7 +37,7 @@ correctness_assessor = LlmAgent(
 
 # AGENT 2: Style Assessor
 style_assessor = LlmAgent(
-    model=Gemini(model="gemini-2.5-flash", retry_options=retry_config),
+    model=Gemini(model="gemma-4-31b-it", retry_options=retry_config),
     name="style_assessor",
     description="Evaluates code style and maintainability",
     instruction="""
@@ -55,7 +55,7 @@ style_assessor = LlmAgent(
 
 # AGENT 3: Description Generator
 description_generator = LlmAgent(
-    model=Gemini(model="gemini-flash-latest", retry_options=retry_config),
+    model=Gemini(model="gemini-flash-lite-latest", retry_options=retry_config),
     name="description_generator",
     description="Generates comprehensive code descriptions",
     instruction="""
@@ -71,7 +71,7 @@ description_generator = LlmAgent(
 
 # AGENT 4: Improvement Recommender
 improvement_recommender = LlmAgent(
-    model=Gemini(model="gemini-2.5-flash", retry_options=retry_config),
+    model=Gemini(model="gemini-flash-lite-latest", retry_options=retry_config),
     name="improvement_recommender",
     tools=[
         AgentTool(description_generator),
@@ -91,7 +91,7 @@ improvement_recommender = LlmAgent(
 
 # AGENT 5: Report Generator (Root Agent)
 report_generator = LlmAgent(
-    model=Gemini(model="gemini-2.5-flash", retry_options=retry_config),
+    model=Gemini(model="gemma-4-31b-it", retry_options=retry_config),
     name="report_generator",
     description="Compiles comprehensive assessment report",
     tools=[
