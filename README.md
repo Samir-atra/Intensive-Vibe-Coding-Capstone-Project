@@ -5,6 +5,8 @@ An intelligent, context-aware agentic workspace that acts as a personal assistan
 Built using Google's **Agent Development Kit (ADK)** and powered by the latest **Gemini** models, this project demonstrates a highly robust ReAct (Reasoning and Acting) paradigm that automates "developer janitorial tasks," code assessment, and research generation.
 
 ---
+Demo: https://youtu.be/ulrXK9AMhLg
+---
 
 ## 🏗️ System Architecture
 
