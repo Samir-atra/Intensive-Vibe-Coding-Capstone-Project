@@ -16,7 +16,7 @@ dependencies = [
     "google-api-python-client>=2.197.0",
     "google-auth>=2.55.0",
     "google-auth-oauthlib>=1.4.0",
-    "mcp>=1.28.0",
+    "mcp>=1.28.1",
     "python-gitlab>=8.4.0",
     "polars>=1.42.1",
 ]
